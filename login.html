@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - Feedback System{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-center"
+    style="min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="card" style="width: 100%; max-width: 400px; margin: 1rem;">
+        <h2 class="text-center mb-4">Welcome Back</h2>
+        <p class="text-center" style="margin-bottom: 2rem;">Please sign in to continue</p>
+
+        <form method="post">
+            {% if error %}
+            <div class="alert text-center">{{ error }}</div>
+            {% endif %}
+
+            <div class="mb-4">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required>
+            </div>
+
+            <div class="mb-4">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn w-full">Sign In</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
